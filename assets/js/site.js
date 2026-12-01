@@ -44,6 +44,9 @@
 
   /* ---------- form -> mailto ---------- */
   const form = $('.form');
+  document.querySelectorAll('.svc__cta[href="#contact"]').forEach(a => a.addEventListener('click', () => {
+    const r = form && form.querySelector(`input[name="topic"][value="${a.dataset.topic}"]`); if (r) r.checked = true;
+  }));
   form && form.addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(form), ok = $('.form__ok', form);
